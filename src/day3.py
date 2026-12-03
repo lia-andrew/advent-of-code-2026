@@ -1,12 +1,8 @@
 with open("input/real/in3") as file:
-  trees = set()
-  for row, line in enumerate(file.readlines()):
-    for col, c in enumerate(line):
-      if c == "#":
-        trees.add((row, col))
-
+  trees = {(row, col) for row, line in enumerate(file.readlines()) for col, c in enumerate(line) if c == "#"}
   part1 = 0
-  part2 = 0 
+  part2 = 0
+
   for r1, c1 in trees:
     for r2, c2 in trees:
       if r1 < r2 and c1 < c2:
